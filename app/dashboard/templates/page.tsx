@@ -28,7 +28,7 @@ export default async function TemplateLibraryPage() {
       <PageHeader
         eyebrow="Template library"
         title="Card designs"
-        description="Twenty ID card designs and six admit card designs. Open a design in the generator to customise colours, fields and fonts."
+        description={`${ID_CARD_TEMPLATES.length} ID card designs and ${ADMIT_CARD_TEMPLATES.length} admit card designs. Open a design in one click to customise colours, fields and fonts.`}
         action={<LinkButton href="/dashboard/id-cards">Open generator</LinkButton>}
       />
 

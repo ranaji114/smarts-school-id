@@ -241,19 +241,25 @@ export function layoutIdCardFront(
     items.push(box(0, 0, W, H, palette.bg));
     logoAndHeader(12.2);
     items.push(box(0, 12.2, W, 0.8, palette.accent));
-    items.push(...headline(ctx, 4, 16.2, 58));
-    items.push(box(4, 23.8, 10, 0.7, palette.accent));
-    items.push(...fieldColumns(ctx, fields, { x: 4, y: 26.4, colWidth: 26.5, gap: 4.4, rows: 3, step: 4.35 }));
-    items.push(...photoItem(ctx, 65.8, 16.4, 16.2, 19.6));
+    items.push(...headline(ctx, 4, 15.6, 58));
+    items.push(box(4, 23.2, 10, 0.7, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 4, y: 25.4, colWidth: 26.5, gap: 4.4, rows: 3, step: 4.9 }));
+    items.push(...photoItem(ctx, 65.8, 15.8, 16.2, 19.6));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 69.0, y: 36.6, size: 9.6, value: qrPayload(school, student), color: palette.text });
+    }
     items.push(...footer(ctx, schoolLine(ctx)));
   } else if (variant === "band-left") {
     items.push(box(0, 0, W, H, palette.bg));
     logoAndHeader(12.2);
     items.push(box(0, 12.2, W, 0.8, palette.accent));
-    items.push(...photoItem(ctx, 4, 16.4, 16.2, 19.6));
-    items.push(...headline(ctx, 23.6, 16.2, 58));
-    items.push(box(23.6, 23.8, 10, 0.7, palette.accent));
-    items.push(...fieldColumns(ctx, fields, { x: 23.6, y: 26.4, colWidth: 26, gap: 4.6, rows: 3, step: 4.35 }));
+    items.push(...photoItem(ctx, 4, 15.8, 16.2, 19.6));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 7.3, y: 36.6, size: 9.6, value: qrPayload(school, student), color: palette.text });
+    }
+    items.push(...headline(ctx, 23.6, 15.6, 58));
+    items.push(box(23.6, 23.2, 10, 0.7, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 23.6, y: 25.4, colWidth: 26, gap: 4.6, rows: 3, step: 4.9 }));
     items.push(...footer(ctx, schoolLine(ctx)));
   } else if (variant === "split") {
     items.push(box(0, 0, W, H, palette.bg));
@@ -266,7 +272,10 @@ export function layoutIdCardFront(
     items.push(t(33, 4, fitText(schoolName, 48.6, 2.8, font), 2.8, palette.text, { bold: true, font }));
     items.push(t(33, 8.3, fitText(address, 48.6, 1.65, font), 1.65, palette.muted, { font }));
     items.push(box(33, 11.4, 48.6, 0.3, palette.line));
-    items.push(...fieldColumns(ctx, fields, { x: 33, y: 14.4, colWidth: 48, gap: 0, rows: 7, step: 4.55, cols: 1 }));
+    items.push(...fieldColumns(ctx, fields, { x: 33, y: 14.0, colWidth: opts.showQr ? 35 : 48, gap: 0, rows: 6, step: 4.95, cols: 1 }));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 70.5, y: 36.2, size: 11, value: qrPayload(school, student), color: palette.text });
+    }
     items.push(t(33, 48.6, fitText(schoolLine(ctx), 48.6, 1.65, font), 1.65, palette.muted, { font }));
   } else if (variant === "minimal") {
     items.push(box(0, 0, W, H, palette.bg));
@@ -276,10 +285,10 @@ export function layoutIdCardFront(
     items.push(...logoItem(ctx, 70, 3, 11));
     items.push(box(6, 11.8, 72, 0.25, palette.line));
     items.push(...photoItem(ctx, 64.6, 15.4, 16.8, 20.4));
-    items.push(...headline(ctx, 6, 14.4, 54));
-    items.push(...fieldColumns(ctx, fields, { x: 6, y: 22.8, colWidth: 26.4, gap: 4.6, rows: 3, step: 4.35 }));
+    items.push(...headline(ctx, 6, 14.2, 54));
+    items.push(...fieldColumns(ctx, fields, { x: 6, y: 22.8, colWidth: 26.4, gap: 4.6, rows: 3, step: 4.9 }));
     if (opts.showQr) {
-      items.push({ kind: "qr", x: 64.6, y: 39.6, size: 12.6, value: qrPayload(school, student), color: palette.text });
+      items.push({ kind: "qr", x: 66.7, y: 37.8, size: 12.2, value: qrPayload(school, student), color: palette.text });
     }
     items.push(t(6, 48.6, fitText(schoolLine(ctx), 55, 1.7, font), 1.7, palette.muted, { font }));
   } else if (variant === "frame") {
@@ -289,9 +298,12 @@ export function layoutIdCardFront(
     items.push(...logoItem(ctx, 4, 3.3, 7.2));
     items.push(t(12.6, 3.5, fitText(schoolName, 50, 2.7, font), 2.7, palette.headerText, { bold: true, font }));
     items.push(t(12.6, 7.7, fitText(address, 50, 1.55, font), 1.55, palette.headerText, { font }));
-    items.push(...photoItem(ctx, 64.8, 15.8, 16.4, 20));
-    items.push(...headline(ctx, 5, 15.4, 58));
-    items.push(...fieldColumns(ctx, fields, { x: 5, y: 23.4, colWidth: 26, gap: 4, rows: 3, step: 4.2 }));
+    items.push(...photoItem(ctx, 64.8, 15.4, 16.4, 20));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 68.2, y: 36.8, size: 9.6, value: qrPayload(school, student), color: palette.text });
+    }
+    items.push(...headline(ctx, 5, 15.0, 58));
+    items.push(...fieldColumns(ctx, fields, { x: 5, y: 23.0, colWidth: 26, gap: 4, rows: 3, step: 4.85 }));
     items.push(t(5, 47.4, fitText(schoolLine(ctx), 56, 1.6, font), 1.6, palette.muted, { font }));
   } else if (variant === "stripe") {
     items.push(box(0, 0, W, H, palette.bg));
@@ -300,24 +312,70 @@ export function layoutIdCardFront(
     items.push(...logoItem(ctx, 3, 2.4, 6.6));
     items.push(t(11.2, 2.6, fitText(schoolName, 46, 2.8, font), 2.8, palette.headerText, { bold: true, font }));
     items.push(t(11.2, 6.9, fitText(address, 46, 1.55, font), 1.55, palette.headerText, { font }));
-    items.push(...photoItem(ctx, 65, 15.4, 16.6, 20));
-    items.push(...headline(ctx, 4, 15, 58));
-    items.push(...fieldColumns(ctx, fields, { x: 4, y: 23, colWidth: 27, gap: 4.2, rows: 3, step: 4.3 }));
+    items.push(...photoItem(ctx, 65, 15.0, 16.6, 20));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 68.5, y: 36.4, size: 9.6, value: qrPayload(school, student), color: palette.text });
+    }
+    items.push(...headline(ctx, 4, 14.8, 58));
+    items.push(...fieldColumns(ctx, fields, { x: 4, y: 22.8, colWidth: 27, gap: 4.2, rows: 3, step: 4.9 }));
     items.push(...footer(ctx, schoolLine(ctx), { y: H - 4.6 }));
+  } else if (variant === "badge-top") {
+    items.push(box(0, 0, W, H, palette.bg));
+    items.push(box(0, 0, W, 13.6, palette.header));
+    items.push(box(0, 13.6, W, 0.9, palette.accent));
+    items.push(...logoItem(ctx, 4, 2.6, 8.4));
+    items.push(t(14, 2.6, fitText(schoolName, W - 18, 2.85, font), 2.85, palette.headerText, { bold: true, font }));
+    items.push(t(14, 6.8, fitText(address, W - 18, 1.6, font), 1.6, palette.headerText, { font }));
+    items.push(t(14, 9.8, "STUDENT IDENTITY CARD", 1.55, palette.accent, { bold: true, font }));
+    items.push(...photoItem(ctx, 4.5, 17, 17, 20.5));
+    items.push(...headline(ctx, 24.5, 17, 57));
+    items.push(box(24.5, 24.5, 14, 0.55, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 24.5, y: 26.6, colWidth: 26.5, gap: 4, rows: 3, step: 4.9 }));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 8.2, y: 38.4, size: 9.2, value: qrPayload(school, student), color: palette.text });
+    }
+    items.push(...footer(ctx, schoolLine(ctx), { y: H - 5.2 }));
+  } else if (variant === "modern-card") {
+    items.push(box(0, 0, W, H, palette.bg));
+    items.push(box(0, 0, 3.2, H, palette.header));
+    items.push(box(3.2, 0, W - 3.2, 11.4, palette.header));
+    items.push(...logoItem(ctx, 5.2, 2.1, 7.2));
+    items.push(t(14, 2.4, fitText(schoolName, W - 18, 2.75, font), 2.75, palette.headerText, { bold: true, font }));
+    items.push(t(14, 6.7, fitText(address, W - 18, 1.55, font), 1.55, palette.headerText, { font }));
+    items.push(box(3.2, 11.4, W - 3.2, 0.9, palette.accent));
+    items.push(...headline(ctx, 6.5, 15.0, 54));
+    items.push(...fieldColumns(ctx, fields, { x: 6.5, y: 23.2, colWidth: 26, gap: 4.2, rows: 3, step: 4.9 }));
+    items.push(...photoItem(ctx, 64.8, 15.2, 16.8, 20.2));
+    if (opts.showQr) {
+      items.push({ kind: "qr", x: 68.4, y: 36.8, size: 9.6, value: qrPayload(school, student), color: palette.text });
+    }
+    items.push(box(3.2, H - 5.4, W - 3.2, 5.4, palette.line));
+    items.push(t(6.5, H - 3.5, fitText(schoolLine(ctx), W - 12, 1.65, font), 1.65, palette.text, { font }));
   } else if (variant === "portrait-band") {
     items.push(box(0, 0, W, H, palette.bg));
     items.push(box(0, 0, W, 19.5, palette.header));
     items.push(...logoItem(ctx, 3.2, 3.4, 10.8));
     items.push(t(15.8, 4.6, fitText(schoolName, 34, 2.35, font), 2.35, palette.headerText, { bold: true, font }));
     items.push(t(15.8, 9, fitText(address, 34, 1.4, font), 1.4, palette.headerText, { font }));
-    items.push(...photoItem(ctx, 14.4, 23.6, 25, 28.6));
-    items.push(...headline(ctx, 3, 55.4, 47.6, true));
-    items.push(box(19.5, 63.4, 14.98, 0.6, palette.accent));
-    items.push(...fieldColumns(ctx, fields, { x: 5, y: 66.4, colWidth: 43.6, gap: 0, rows: 4, step: 3.9, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
+    items.push(...photoItem(ctx, 14.4, 23.4, 25, 28.4));
+    items.push(...headline(ctx, 3, 54.6, 47.6, true));
+    items.push(box(19.5, 62.6, 14.98, 0.6, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 5, y: 65.2, colWidth: 43.6, gap: 0, rows: 3, step: 4.6, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
     if (opts.showQr && fields.length <= 2) {
       items.push({ kind: "qr", x: 37, y: 65, size: 11, value: qrPayload(school, student), color: palette.text });
     }
     items.push(...footer(ctx, schoolLine(ctx), { y: H - 4.6 }));
+  } else if (variant === "portrait-crest") {
+    items.push(box(0, 0, W, H, palette.bg));
+    items.push(box(2, 2, W - 4, H - 4, undefined, { stroke: palette.accent, strokeWidth: 0.45, radius: 1.2 }));
+    items.push(box(2, 2, W - 4, 17, palette.header));
+    items.push(...logoItem(ctx, W / 2 - 4.2, 3.2, 8.4));
+    items.push(t(4, 12.6, fitText(schoolName, W - 8, 2.2, font), 2.2, palette.headerText, { bold: true, w: W - 8, align: "center", font }));
+    items.push(...photoItem(ctx, 14.9, 22, 24, 27.6));
+    items.push(...headline(ctx, 3, 52.6, 47.6, true));
+    items.push(box(16, 60.4, W - 32, 0.55, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 5.5, y: 63.0, colWidth: 42.6, gap: 0, rows: 3, step: 4.6, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
+    items.push(...footer(ctx, schoolLine(ctx), { y: H - 6.4 }));
   } else {
     // portrait-side
     items.push(box(0, 0, W, H, palette.bg));
@@ -327,9 +385,9 @@ export function layoutIdCardFront(
     items.push(...photoItem(ctx, 4.6, 12.4, 16.6, 20));
     items.push(t(23, 12.8, fitText(student.fullName, 28.4, 2.7, font), 2.7, palette.text, { bold: true, w: 28, font }));
     items.push(t(23, 17.2, fitText(values.class || "", 28.4, 1.8, font), 1.8, palette.muted, { w: 28, font }));
-    items.push(...fieldColumns(ctx, fields, { x: 23, y: 21, colWidth: 28, gap: 0, rows: 3, step: 3.7, cols: 1, labelSize: 1.5, valueSize: 2.05 }));
-    items.push(box(4, 35, 10, 0.6, palette.accent));
-    items.push(...fieldColumns(ctx, fields.slice(3), { x: 4.6, y: 38.4, colWidth: 44, gap: 0, rows: 7, step: 4.1, cols: 1 }));
+    items.push(...fieldColumns(ctx, fields, { x: 23, y: 21, colWidth: 28, gap: 0, rows: 3, step: 4.15, cols: 1, labelSize: 1.5, valueSize: 2.05 }));
+    items.push(box(4, 35.4, 10, 0.6, palette.accent));
+    items.push(...fieldColumns(ctx, fields.slice(3), { x: 4.6, y: 38.4, colWidth: 44, gap: 0, rows: 6, step: 4.7, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
     items.push(...footer(ctx, schoolLine(ctx), { y: H - 6.4 }));
   }
 

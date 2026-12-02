@@ -17,8 +17,11 @@ export type LayoutVariant =
   | "minimal"
   | "frame"
   | "stripe"
+  | "badge-top"
+  | "modern-card"
   | "portrait-band"
-  | "portrait-side";
+  | "portrait-side"
+  | "portrait-crest";
 
 export type TemplateFont = "helvetica" | "times";
 
@@ -189,6 +192,71 @@ export const ID_CARD_TEMPLATES: CardTemplate[] = [
     accent: "#fb7185",
     muted: "#6b5a60",
   }),
+  tpl("cobalt-crest", "Cobalt Crest", "Modern", "badge-top", {
+    header: "#1e40af",
+    accent: "#3b82f6",
+    muted: "#475569",
+  }),
+  tpl("emerald-crest", "Emerald Crest", "Academic", "badge-top", {
+    header: "#065f46",
+    accent: "#10b981",
+    muted: "#4b5563",
+    bg: "#f9fefb",
+  }, "times"),
+  tpl("obsidian-edge", "Obsidian Edge", "Executive", "modern-card", {
+    header: "#0f172a",
+    accent: "#38bdf8",
+    muted: "#64748b",
+  }),
+  tpl("ruby-edge", "Ruby Edge", "Vibrant", "modern-card", {
+    header: "#881337",
+    accent: "#f43f5e",
+    muted: "#6b5a60",
+    bg: "#fffbfc",
+  }),
+  tpl("saffron-heritage", "Saffron Heritage", "Classic", "badge-top", {
+    header: "#9a3412",
+    accent: "#f97316",
+    muted: "#6b5b4f",
+    bg: "#fffaf5",
+  }, "times", "contact"),
+  tpl("indigo-scholar", "Indigo Scholar", "Academic", "modern-card", {
+    header: "#312e81",
+    accent: "#6366f1",
+    muted: "#5b6178",
+  }),
+  tpl("cyan-wave", "Cyan Wave", "Modern", "stripe", {
+    header: "#0e7490",
+    accent: "#06b6d4",
+    muted: "#4d6770",
+  }),
+  tpl("bronze-academy", "Bronze Academy", "Classic", "frame", {
+    header: "#57534e",
+    accent: "#d97706",
+    muted: "#645f59",
+    bg: "#fafaf9",
+  }, "times", "contact"),
+  tpl("royal-crest-portrait", "Royal Crest Portrait", "Portrait", "portrait-crest", {
+    header: "#1d4ed8",
+    accent: "#f59e0b",
+    muted: "#5b6b80",
+  }),
+  tpl("burgundy-crest-portrait", "Burgundy Crest", "Portrait", "portrait-crest", {
+    header: "#7f1d1d",
+    accent: "#d4a72c",
+    muted: "#6b5a5a",
+    bg: "#fffdf9",
+  }, "times", "contact"),
+  tpl("teal-crest-portrait", "Teal Crest Portrait", "Portrait", "portrait-crest", {
+    header: "#115e59",
+    accent: "#2dd4bf",
+    muted: "#4d6a64",
+  }),
+  tpl("violet-split", "Violet Split", "Creative", "split", {
+    header: "#5b21b6",
+    accent: "#c084fc",
+    muted: "#5b5570",
+  }),
 ];
 
 export function getCardTemplate(id: string): CardTemplate | null {
@@ -270,6 +338,50 @@ export const ADMIT_CARD_TEMPLATES: AdmitTemplate[] = [
     palette: {
       bg: "#fffbfb", header: "#991b1b", headerText: "#ffffff", text: "#1f1414",
       muted: "#6b5a5a", accent: "#ef4444", line: "#f0dcdc",
+    },
+  },
+  {
+    id: "indigo-scholar-exam",
+    name: "Indigo Scholar",
+    category: "Academic",
+    variant: "band",
+    font: "helvetica",
+    palette: {
+      bg: "#ffffff", header: "#3730a3", headerText: "#ffffff", text: "#0f172a",
+      muted: "#5b6178", accent: "#6366f1", line: "#e0e7ff",
+    },
+  },
+  {
+    id: "teal-board-exam",
+    name: "Teal Board",
+    category: "Modern",
+    variant: "band",
+    font: "helvetica",
+    palette: {
+      bg: "#ffffff", header: "#0f766e", headerText: "#ffffff", text: "#0f172a",
+      muted: "#4d6a64", accent: "#14b8a6", line: "#ccfbf1",
+    },
+  },
+  {
+    id: "gold-heritage-exam",
+    name: "Gold Heritage",
+    category: "Classic",
+    variant: "frame",
+    font: "times",
+    palette: {
+      bg: "#fffdf7", header: "#78350f", headerText: "#ffffff", text: "#1c1917",
+      muted: "#6b5a4a", accent: "#d97706", line: "#fde68a",
+    },
+  },
+  {
+    id: "slate-clean-exam",
+    name: "Slate Clean",
+    category: "Minimal",
+    variant: "minimal",
+    font: "helvetica",
+    palette: {
+      bg: "#ffffff", header: "#ffffff", headerText: "#0f172a", text: "#0f172a",
+      muted: "#64748b", accent: "#475569", line: "#e2e8f0",
     },
   },
 ];

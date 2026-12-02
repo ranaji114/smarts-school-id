@@ -129,6 +129,33 @@ export function AdmitGenerator({
       <div className="space-y-5">
         <div className="card-base p-5">
           <h2 className="text-[14px] font-semibold text-slate-900">Examination &amp; design</h2>
+          <div className="mt-4">
+            <p className="label-base">One-click admit card template ({ADMIT_CARD_TEMPLATES.length} designs)</p>
+            <div className="flex flex-wrap gap-1.5 rounded-lg border border-slate-100 bg-slate-50/70 p-2">
+              {ADMIT_CARD_TEMPLATES.map((item) => {
+                const active = templateId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTemplateId(item.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11.5px] font-medium transition ${
+                      active
+                        ? "border-royal-600 bg-royal-700 text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-royal-300 hover:bg-royal-50/40"
+                    }`}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/10"
+                      style={{ background: item.palette.header }}
+                    />
+                    {item.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Field label="Examination">
               <Select value={examId} onChange={(event) => setExamId(event.target.value)}>

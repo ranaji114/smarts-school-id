@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { CardSidePreview } from "@/components/card-preview";
+import { TemplateGallery } from "@/components/template-gallery";
 import { Badge, LinkButton } from "@/components/ui";
 import { ADMIT_CARD_TEMPLATES, ID_CARD_TEMPLATES } from "@/lib/templates/id-cards";
 import { getSession } from "@/lib/auth";
@@ -38,43 +38,7 @@ export default async function TemplatesPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight text-slate-900">ID card designs</h2>
-            <p className="mt-1 text-[13px] text-slate-500">{idCards.length} designs · landscape and portrait · front and back</p>
-          </div>
-        </div>
-        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {idCards.map((template) => (
-            <div key={template.id} className="flex flex-col items-center">
-              <CardSidePreview side={template.side} scale={0.95} />
-              <div className="mt-3 text-center">
-                <p className="text-[13.5px] font-semibold text-slate-900">{template.name}</p>
-                <p className="mt-0.5 text-[11.5px] uppercase tracking-wide text-slate-400">
-                  {template.category} · {template.orientation}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16">
-          <h2 className="text-xl font-semibold tracking-tight text-slate-900">Examination admit cards</h2>
-          <p className="mt-1 text-[13px] text-slate-500">{admits.length} designs · A5 portrait · schedule table included</p>
-          <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {admits.map((template) => (
-              <div key={template.id} className="flex flex-col items-center">
-                <CardSidePreview side={template.side} scale={1} />
-                <div className="mt-3 text-center">
-                  <p className="text-[13.5px] font-semibold text-slate-900">{template.name}</p>
-                  <p className="mt-0.5 text-[11.5px] uppercase tracking-wide text-slate-400">{template.category}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <TemplateGallery idCards={idCards} admits={admits} signedIn={Boolean(session)} />
       <SiteFooter />
     </div>
   );

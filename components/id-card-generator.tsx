@@ -60,11 +60,19 @@ export function IdCardGenerator({
   initialTemplate?: string;
 }) {
   const router = useRouter();
+  const initialTplObj = getCardTemplate(initialTemplate || templates[0]?.id || "modern-blue");
   const [templateId, setTemplateId] = useState(initialTemplate || templates[0]?.id || "modern-blue");
   const [fields, setFields] = useState<string[]>(DEFAULT_CARD_FIELDS);
   const [colors, setColors] = useState<Record<string, string>>({});
-  const [font, setFont] = useState<"helvetica" | "times">("helvetica");
+  const [font, setFont] = useState<"helvetica" | "times">(initialTplObj?.font ?? "helvetica");
   const [orientation, setOrientation] = useState<"landscape" | "portrait" | "">("");
+
+  const selectTemplate = (nextId: string) => {
+    setTemplateId(nextId);
+    const tpl = getCardTemplate(nextId);
+    if (tpl) setFont(tpl.font);
+    setOrientation("");
+  };
   const [layout, setLayout] = useState<"single" | "4" | "6" | "8" | "card">("single");
   const [includeBack, setIncludeBack] = useState(true);
   const [showQr, setShowQr] = useState(false);
@@ -185,9 +193,37 @@ export function IdCardGenerator({
             <h2 className="text-[14px] font-semibold text-slate-900">Design &amp; fields</h2>
             <Badge tone="blue">{template.name}</Badge>
           </div>
+          <div className="mt-4">
+            <p className="label-base">One-click template picker ({templates.length} designs)</p>
+            <div className="thin-scroll flex max-h-36 flex-wrap gap-1.5 overflow-y-auto rounded-lg border border-slate-100 bg-slate-50/70 p-2">
+              {templates.map((item) => {
+                const tpl = getCardTemplate(item.id);
+                const active = templateId === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => selectTemplate(item.id)}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[11.5px] font-medium transition ${
+                      active
+                        ? "border-royal-600 bg-royal-700 text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-royal-300 hover:bg-royal-50/40"
+                    }`}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/10"
+                      style={{ background: tpl?.palette.header ?? "#1d4ed8" }}
+                    />
+                    {item.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Field label="Template">
-              <Select value={templateId} onChange={(event) => setTemplateId(event.target.value)}>
+              <Select value={templateId} onChange={(event) => selectTemplate(event.target.value)}>
                 {templates.map((item) => (
                   <option key={item.id} value={item.id}>{item.name} · {item.category}</option>
                 ))}
