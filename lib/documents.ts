@@ -1,5 +1,6 @@
-import { getDb, getEnv, newId, now } from "./db";
+import { getDb, newId, now } from "./db";
 import { logActivity } from "./activity";
+import { getObject, putObject } from "./storage";
 import { buildAdmitCardsPdf, buildIdCardsPdf, type CardBundle, type PdfImageSource, type PrintLayout } from "./pdf";
 import {
   layoutAdmitCard,
@@ -25,12 +26,11 @@ function detectType(bytes: Uint8Array, contentType?: string | null): "png" | "jp
 
 /** Loads private R2 images for embedding into a PDF (de-duplicated). */
 export async function loadImageSources(keys: (string | null | undefined)[]): Promise<Record<string, PdfImageSource>> {
-  const env = await getEnv();
   const unique = Array.from(new Set(keys.filter((k): k is string => Boolean(k))));
   const out: Record<string, PdfImageSource> = {};
   for (const key of unique) {
     try {
-      const obj = await env.FILES.get(key);
+      const obj = await getObject(key);
       if (!obj) continue;
       const bytes = new Uint8Array(await obj.arrayBuffer());
       const type = detectType(bytes, obj.httpMetadata?.contentType);
@@ -105,12 +105,9 @@ async function storeDocument(opts: {
   meta: Record<string, unknown>;
 }) {
   const db = await getDb();
-  const env = await getEnv();
   const documentId = newId();
   const fileKey = `documents/${opts.schoolId}/${documentId}.pdf`;
-  await env.FILES.put(fileKey, opts.bytes as unknown as ArrayBuffer, {
-    httpMetadata: { contentType: "application/pdf", cacheControl: "private, max-age=0" },
-  });
+  await putObject(fileKey, opts.bytes, "application/pdf");
   const createdAt = now();
   await db
     .prepare(

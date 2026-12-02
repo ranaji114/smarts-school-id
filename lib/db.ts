@@ -5,7 +5,7 @@ import { hashPassword } from "./auth-crypto";
 
 export interface Env {
   DB: D1Database;
-  FILES: R2Bucket;
+  FILES?: R2Bucket;
   FILE_SIGNING_SECRET?: string;
   ADMIN_EMAIL?: string;
   ADMIN_PASSWORD?: string;

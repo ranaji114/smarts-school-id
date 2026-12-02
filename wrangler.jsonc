@@ -12,13 +12,7 @@
     {
       "binding": "DB",
       "database_name": "smartid-school-db",
-      "database_id": "00000000-0000-0000-0000-000000000000"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "FILES",
-      "bucket_name": "smartid-school-files"
+      "database_id": "787db2b2-39fd-4f4e-ae9a-f6be664a463e"
     }
   ],
   "observability": { "enabled": true }
