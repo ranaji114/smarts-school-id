@@ -6,6 +6,7 @@ import { getDb } from "@/lib/db";
 import { getSchoolById, listDocuments } from "@/lib/queries";
 import { Badge, EmptyState, PageHeader, formatDateTime, statusTone } from "@/components/ui";
 import { AdminSchoolActions } from "@/components/admin-school-actions";
+import { AdminSchoolEdit } from "@/components/admin-school-edit";
 import { signedFileUrl } from "@/lib/storage";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +47,7 @@ export default async function AdminSchoolDetailPage({ params }: { params: Promis
         description={profile?.address || "No address on file"}
         action={<AdminSchoolActions schoolId={school.id} status={school.status} />}
       />
+      <AdminSchoolEdit school={school} profile={profile} />
 
       <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
         <div className="card-base p-5">

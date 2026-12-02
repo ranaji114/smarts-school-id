@@ -24,6 +24,7 @@ const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/schools", label: "Schools", icon: School },
   { href: "/admin/users", label: "Users & sessions", icon: Users },
+  { href: "/admin/students", label: "Students", icon: Users },
   { href: "/admin/documents", label: "Documents", icon: FileText },
   { href: "/admin/templates", label: "Templates", icon: LayoutTemplate },
   { href: "/admin/activity", label: "Activity logs", icon: Activity },

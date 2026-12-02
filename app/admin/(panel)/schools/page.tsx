@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { listSchools } from "@/lib/queries";
 import { Badge, EmptyState, Input, PageHeader, formatDateTime, statusTone } from "@/components/ui";
 import { AdminSchoolActions } from "@/components/admin-school-actions";
+import { AdminSchoolCreate } from "@/components/admin-school-create";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "School management" };
@@ -29,8 +30,9 @@ export default async function AdminSchoolsPage({
       <PageHeader
         eyebrow="School management"
         title="Registered schools"
-        description="Approve new registrations, suspend accounts, review school profiles and access generated documents."
+        description="Create, approve, edit, suspend, or delete school accounts and review their documents."
       />
+      <AdminSchoolCreate />
 
       <form className="card-base flex flex-wrap items-end gap-3 p-4" action="/admin/schools">
         <input type="hidden" name="status" value={activeStatus} />

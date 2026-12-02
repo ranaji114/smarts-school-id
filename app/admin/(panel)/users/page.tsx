@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Search, Users } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
-import { listAllUsers } from "@/lib/queries";
+import { listAllUsers, listSchools } from "@/lib/queries";
 import { Badge, EmptyState, Input, PageHeader, formatDateTime } from "@/components/ui";
 import { AdminUserActions } from "@/components/admin-user-actions";
+import { AdminUserCreate } from "@/components/admin-user-create";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Users & sessions" };
@@ -15,15 +16,17 @@ export default async function AdminUsersPage({
 }) {
   const session = await requireAdmin();
   const params = await searchParams;
-  const users = await listAllUsers(params.q);
+  const [users, schools] = await Promise.all([listAllUsers(params.q), listSchools()]);
+  const schoolOpts = schools.map((s) => ({ id: s.id, name: s.name }));
 
   return (
     <div className="space-y-5">
       <PageHeader
         eyebrow="Access control"
         title="Users & active sessions"
-        description="See every registered account, active login sessions, and force-logout, disable, or delete users."
+        description="Create, edit, disable, force-logout, or delete any user account."
       />
+      <AdminUserCreate schools={schoolOpts} />
 
       <form className="card-base flex flex-wrap items-end gap-3 p-4" action="/admin/users">
         <div className="min-w-[220px] flex-1">
@@ -81,6 +84,11 @@ export default async function AdminUsersPage({
                     <td className="px-4 py-2.5">
                       <AdminUserActions
                         userId={u.id}
+                        email={u.email}
+                        fullName={u.full_name}
+                        role={u.role}
+                        schoolId={u.school_id}
+                        schools={schoolOpts}
                         status={u.status}
                         isSelf={u.id === session.user.id}
                         activeSessions={u.active_sessions}

@@ -31,6 +31,62 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   return ok({ message: `School ${status === "active" ? "approved" : status}.`, status });
 }
 
+export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const auth = await apiAdmin();
+  if ("error" in auth) return fail(auth.error, auth.status);
+  const { session } = auth;
+  const { id } = await params;
+  const body = await readBody(request);
+
+  const name = str(body.name, 140);
+  if (name.length < 2) return fail("Enter a school name.");
+  const status = STATUSES.includes(str(body.status, 20)) ? str(body.status, 20) : undefined;
+
+  const db = await getDb();
+  const school = await db.prepare("SELECT id FROM schools WHERE id = ?").bind(id).first<{ id: string }>();
+  if (!school) return fail("School not found.", 404);
+
+  if (status) {
+    await db.prepare("UPDATE schools SET name = ?, status = ? WHERE id = ?").bind(name, status, id).run();
+  } else {
+    await db.prepare("UPDATE schools SET name = ? WHERE id = ?").bind(name, id).run();
+  }
+
+  await db
+    .prepare(
+      `INSERT INTO school_profiles (school_id, address, phone, email, website, principal_name, affiliation_no, academic_session)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(school_id) DO UPDATE SET
+         address = excluded.address,
+         phone = excluded.phone,
+         email = excluded.email,
+         website = excluded.website,
+         principal_name = excluded.principal_name,
+         affiliation_no = excluded.affiliation_no,
+         academic_session = excluded.academic_session`,
+    )
+    .bind(
+      id,
+      str(body.address, 300) || null,
+      str(body.phone, 40) || null,
+      str(body.email, 180) || null,
+      str(body.website, 180) || null,
+      str(body.principalName, 120) || null,
+      str(body.affiliationNo, 80) || null,
+      str(body.academicSession, 40) || null,
+    )
+    .run();
+
+  await logActivity({
+    schoolId: id,
+    userId: session.user.id,
+    actorEmail: session.user.email,
+    action: "school.updated",
+    detail: `Admin updated ${name}`,
+  });
+  return ok({ message: "School updated." });
+}
+
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const auth = await apiAdmin();
   if ("error" in auth) return fail(auth.error, auth.status);

@@ -308,6 +308,35 @@ export async function storageStats() {
   return { files: row?.files ?? 0, bytes: row?.bytes ?? 0 };
 }
 
+export async function listAllStudents(opts: { search?: string; schoolId?: string; limit?: number } = {}) {
+  const db = await getDb();
+  const where: string[] = [];
+  const params: unknown[] = [];
+  if (opts.schoolId) {
+    where.push("st.school_id = ?");
+    params.push(opts.schoolId);
+  }
+  if (opts.search) {
+    where.push("(st.full_name LIKE ? OR st.admission_no LIKE ? OR st.roll_no LIKE ? OR s.name LIKE ?)");
+    const like = `%${opts.search}%`;
+    params.push(like, like, like, like);
+  }
+  const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  const limit = opts.limit ?? 100;
+  const rows = await db
+    .prepare(
+      `SELECT st.*, s.name AS school_name
+       FROM students st
+       JOIN schools s ON s.id = st.school_id
+       ${clause}
+       ORDER BY st.created_at DESC
+       LIMIT ?`,
+    )
+    .bind(...params, limit)
+    .all<StudentRow & { school_name: string }>();
+  return rows.results ?? [];
+}
+
 export async function getSchoolById(id: string) {
   const db = await getDb();
   return db.prepare("SELECT * FROM schools WHERE id = ?").bind(id).first<SchoolRow>();
