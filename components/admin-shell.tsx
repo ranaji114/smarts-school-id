@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   Activity,
   ChevronDown,
@@ -11,9 +11,11 @@ import {
   LayoutTemplate,
   LogOut,
   Menu,
+  RefreshCw,
   School,
   Settings,
   ShieldCheck,
+  Users,
   X,
 } from "lucide-react";
 import { cn } from "./ui";
@@ -21,6 +23,7 @@ import { cn } from "./ui";
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/schools", label: "Schools", icon: School },
+  { href: "/admin/users", label: "Users & sessions", icon: Users },
   { href: "/admin/documents", label: "Documents", icon: FileText },
   { href: "/admin/templates", label: "Templates", icon: LayoutTemplate },
   { href: "/admin/activity", label: "Activity logs", icon: Activity },
@@ -29,8 +32,25 @@ const NAV = [
 
 export function AdminShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [live, setLive] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    if (!live) return;
+    const id = setInterval(() => {
+      router.refresh();
+    }, 10000);
+    return () => clearInterval(id);
+  }, [live, router]);
+
+  const manualRefresh = () => {
+    setRefreshing(true);
+    router.refresh();
+    setTimeout(() => setRefreshing(false), 600);
+  };
 
   const logout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -108,7 +128,31 @@ export function AdminShell({ email, children }: { email: string; children: React
               <span className="font-medium text-slate-800">Platform control</span>
             </span>
           </div>
-          <div className="relative">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLive((v) => !v)}
+              className={cn(
+                "hidden items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-medium transition sm:inline-flex",
+                live
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-slate-200 bg-white text-slate-500",
+              )}
+              title="Auto-refresh admin data every 10 seconds"
+            >
+              <span className={cn("h-1.5 w-1.5 rounded-full", live ? "animate-pulse bg-emerald-500" : "bg-slate-400")} />
+              {live ? "Live 10s" : "Paused"}
+            </button>
+            <button
+              type="button"
+              onClick={manualRefresh}
+              className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              aria-label="Refresh now"
+              title="Refresh now"
+            >
+              <RefreshCw size={15} className={refreshing ? "animate-spin" : ""} />
+            </button>
+            <div className="relative">
             <button
               onClick={() => setMenu((v) => !v)}
               className="flex items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 transition hover:bg-slate-50"
@@ -127,6 +171,7 @@ export function AdminShell({ email, children }: { email: string; children: React
                 </button>
               </div>
             ) : null}
+            </div>
           </div>
         </header>
         <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">{children}</main>

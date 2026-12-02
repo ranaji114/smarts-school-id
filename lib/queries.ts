@@ -234,14 +234,22 @@ export async function adminStats() {
   };
 }
 
-export async function listSchools(search?: string): Promise<(SchoolRow & { students: number; documents: number; email: string | null; phone: string | null; last_activity: string | null })[]> {
+export async function listSchools(
+  search?: string,
+  status?: string,
+): Promise<(SchoolRow & { students: number; documents: number; email: string | null; phone: string | null; last_activity: string | null })[]> {
   const db = await getDb();
+  const where: string[] = [];
   const params: unknown[] = [];
-  let clause = "";
   if (search) {
-    clause = "WHERE s.name LIKE ? OR p.email LIKE ?";
+    where.push("(s.name LIKE ? OR p.email LIKE ?)");
     params.push(`%${search}%`, `%${search}%`);
   }
+  if (status && ["pending", "active", "suspended"].includes(status)) {
+    where.push("s.status = ?");
+    params.push(status);
+  }
+  const clause = where.length ? `WHERE ${where.join(" AND ")}` : "";
   const rows = await db
     .prepare(
       `SELECT s.*, p.email, p.phone,
@@ -254,6 +262,50 @@ export async function listSchools(search?: string): Promise<(SchoolRow & { stude
     .bind(...params)
     .all<SchoolRow & { students: number; documents: number; email: string | null; phone: string | null; last_activity: string | null }>();
   return rows.results ?? [];
+}
+
+export async function listAllUsers(search?: string) {
+  const db = await getDb();
+  const nowIso = new Date().toISOString();
+  const params: unknown[] = [nowIso];
+  let clause = "";
+  if (search) {
+    clause = "WHERE u.email LIKE ? OR u.full_name LIKE ? OR s.name LIKE ?";
+    const like = `%${search}%`;
+    params.push(like, like, like);
+  }
+  const rows = await db
+    .prepare(
+      `SELECT u.id, u.email, u.role, u.school_id, u.full_name, u.status, u.created_at, u.last_login_at,
+              s.name AS school_name,
+              (SELECT COUNT(*) FROM sessions sess WHERE sess.user_id = u.id AND sess.expires_at > ?) AS active_sessions
+       FROM users u
+       LEFT JOIN schools s ON s.id = u.school_id
+       ${clause}
+       ORDER BY u.created_at DESC`,
+    )
+    .bind(...params)
+    .all<{
+      id: string;
+      email: string;
+      role: string;
+      school_id: string | null;
+      full_name: string | null;
+      status: string;
+      created_at: string;
+      last_login_at: string | null;
+      school_name: string | null;
+      active_sessions: number;
+    }>();
+  return rows.results ?? [];
+}
+
+export async function storageStats() {
+  const db = await getDb();
+  const row = await db
+    .prepare("SELECT COUNT(*) AS files, COALESCE(SUM(size), 0) AS bytes FROM stored_files")
+    .first<{ files: number; bytes: number }>();
+  return { files: row?.files ?? 0, bytes: row?.bytes ?? 0 };
 }
 
 export async function getSchoolById(id: string) {

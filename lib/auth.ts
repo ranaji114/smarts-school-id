@@ -56,7 +56,7 @@ export const getSession = cache(async (): Promise<SessionUser | null> => {
        FROM sessions sess
        JOIN users u ON u.id = sess.user_id
        LEFT JOIN schools s ON s.id = u.school_id
-       WHERE sess.id = ? AND sess.expires_at > ?`,
+       WHERE sess.id = ? AND sess.expires_at > ? AND u.status = 'active'`,
     )
     .bind(hashed, new Date().toISOString())
     .first<Record<string, unknown>>();

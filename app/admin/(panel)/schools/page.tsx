@@ -11,11 +11,18 @@ export const metadata = { title: "School management" };
 export default async function AdminSchoolsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; status?: string }>;
 }) {
   await requireAdmin();
   const params = await searchParams;
-  const schools = await listSchools(params.q);
+  const activeStatus = params.status ?? "";
+  const schools = await listSchools(params.q, activeStatus);
+  const statuses = [
+    { key: "", label: "All" },
+    { key: "pending", label: "Pending" },
+    { key: "active", label: "Active" },
+    { key: "suspended", label: "Suspended" },
+  ];
 
   return (
     <div className="space-y-5">
@@ -26,6 +33,7 @@ export default async function AdminSchoolsPage({
       />
 
       <form className="card-base flex flex-wrap items-end gap-3 p-4" action="/admin/schools">
+        <input type="hidden" name="status" value={activeStatus} />
         <div className="min-w-[220px] flex-1">
           <label className="label-base" htmlFor="school-search">Search schools</label>
           <div className="relative">
@@ -37,6 +45,29 @@ export default async function AdminSchoolsPage({
           Search
         </button>
       </form>
+
+      <div className="flex flex-wrap gap-2">
+        {statuses.map((s) => {
+          const isCurrent = activeStatus === s.key;
+          const qs = new URLSearchParams();
+          if (params.q) qs.set("q", params.q);
+          if (s.key) qs.set("status", s.key);
+          const href = qs.toString() ? `/admin/schools?${qs.toString()}` : "/admin/schools";
+          return (
+            <Link
+              key={s.key || "all"}
+              href={href}
+              className={`rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition ${
+                isCurrent
+                  ? "border-royal-600 bg-royal-50 text-royal-800"
+                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+              }`}
+            >
+              {s.label}
+            </Link>
+          );
+        })}
+      </div>
 
       <div className="card-base overflow-hidden">
         {schools.length === 0 ? (

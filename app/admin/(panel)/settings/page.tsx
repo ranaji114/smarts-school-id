@@ -1,14 +1,17 @@
 import { requireAdmin } from "@/lib/auth";
 import { getEnv } from "@/lib/db";
+import { storageStats } from "@/lib/queries";
 import { PageHeader, Alert, Badge, formatDateTime } from "@/components/ui";
 import { LogoutButton } from "@/components/logout-button";
+import { PasswordForm } from "@/components/password-form";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin settings" };
 
 export default async function AdminSettingsPage() {
   const session = await requireAdmin();
-  const env = await getEnv();
+  const [env, storage] = await Promise.all([getEnv(), storageStats()]);
+  const storageMb = (storage.bytes / (1024 * 1024)).toFixed(2);
 
   const checks = [
     {
@@ -65,9 +68,13 @@ export default async function AdminSettingsPage() {
               <dt className="text-slate-500">Last sign-in</dt>
               <dd className="font-medium text-slate-800">{formatDateTime(session.user.last_login_at)}</dd>
             </div>
-            <div className="flex justify-between gap-4">
+            <div className="flex justify-between gap-4 border-b border-slate-100 pb-2">
               <dt className="text-slate-500">Account created</dt>
               <dd className="font-medium text-slate-800">{formatDateTime(session.user.created_at)}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-slate-500">D1 file storage</dt>
+              <dd className="font-medium text-slate-800">{storage.files} files ({storageMb} MB)</dd>
             </div>
           </dl>
           <div className="mt-4">
@@ -91,6 +98,14 @@ export default async function AdminSettingsPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      <div className="card-base p-5">
+        <h2 className="text-[14px] font-semibold text-slate-900">Change administrator password</h2>
+        <p className="mt-1 text-[12px] text-slate-500">Update your password directly in the database.</p>
+        <div className="mt-4 max-w-xl">
+          <PasswordForm />
         </div>
       </div>
 

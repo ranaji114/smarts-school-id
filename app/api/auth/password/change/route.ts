@@ -1,5 +1,5 @@
 import { getDb } from "@/lib/db";
-import { apiSchool } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import { fail, ok, readBody } from "@/lib/api";
 import { hashPassword, verifyPassword } from "@/lib/auth-crypto";
 import { logActivity } from "@/lib/activity";
@@ -7,9 +7,8 @@ import { logActivity } from "@/lib/activity";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
-  const auth = await apiSchool();
-  if ("error" in auth) return fail(auth.error, auth.status);
-  const { session } = auth;
+  const session = await getSession();
+  if (!session) return fail("Not authenticated", 401);
   const body = await readBody(request);
   const current = String(body.currentPassword ?? "");
   const next = String(body.newPassword ?? "");

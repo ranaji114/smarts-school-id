@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Check, Pause, Play, Copy, KeyRound } from "lucide-react";
+import { Check, Pause, Play, Copy, KeyRound, Trash2 } from "lucide-react";
 import { Button } from "./ui";
 
 export function AdminSchoolActions({
@@ -52,6 +52,24 @@ export function AdminSchoolActions({
     setResetLink(data.link);
   };
 
+  const removeSchool = async () => {
+    if (!window.confirm("Permanently delete this school and ALL its students, documents, templates, and users? This cannot be undone.")) return;
+    setBusy(true);
+    const res = await fetch(`/api/admin/schools/${schoolId}`, { method: "DELETE" });
+    setBusy(false);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      window.alert(data.error || "Could not delete school.");
+      return;
+    }
+    if (compact) {
+      router.refresh();
+    } else {
+      router.push("/admin/schools");
+      router.refresh();
+    }
+  };
+
   return (
     <div className={compact ? "flex flex-wrap items-center gap-1" : "space-y-3"}>
       <div className="flex flex-wrap gap-1.5">
@@ -71,6 +89,9 @@ export function AdminSchoolActions({
         )}
         <Button size="sm" variant="ghost" onClick={issueReset} loading={busy}>
           <KeyRound size={13} /> Reset link
+        </Button>
+        <Button size="sm" variant="danger" onClick={removeSchool} loading={busy}>
+          <Trash2 size={13} /> Delete
         </Button>
       </div>
 

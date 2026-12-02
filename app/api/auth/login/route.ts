@@ -21,6 +21,7 @@ export async function POST(request: Request) {
   if (!user) return fail(genericError, 401);
   const valid = await verifyPassword(password, (user as unknown as { password_hash: string }).password_hash);
   if (!valid) return fail(genericError, 401);
+  if (user.status !== "active") return fail("This user account has been disabled.", 403);
   if (adminOnly && user.role !== "super_admin") return fail(genericError, 401);
   if (!adminOnly && user.role === "super_admin") return ok({ redirect: "/admin" });
 
