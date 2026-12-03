@@ -73,7 +73,7 @@ export function IdCardGenerator({
     if (tpl) setFont(tpl.font);
     setOrientation("");
   };
-  const [layout, setLayout] = useState<"single" | "4" | "6" | "8" | "card">("single");
+  const [layout, setLayout] = useState<"card" | "single" | "4" | "6" | "8">("card");
   const [includeBack, setIncludeBack] = useState(true);
   const [showQr, setShowQr] = useState(false);
   const [customText, setCustomText] = useState("");
@@ -402,11 +402,11 @@ export function IdCardGenerator({
           <div className="mt-3 space-y-3">
             <Field label="Print layout">
               <Select value={layout} onChange={(event) => setLayout(event.target.value as typeof layout)}>
-                <option value="single">1 card per page (A4)</option>
+                <option value="card">Exact card size (CR80 · PVC / Card Printer)</option>
+                <option value="single">1 card per A4 page</option>
                 <option value="4">4 cards per A4 sheet</option>
                 <option value="6">6 cards per A4 sheet</option>
                 <option value="8">8 cards per A4 sheet</option>
-                <option value="card">Exact card-size page</option>
               </Select>
             </Field>
             <Field label="Document name" hint="Shown in your PDF history.">

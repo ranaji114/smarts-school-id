@@ -145,13 +145,13 @@ export function Designer({
   const [saving, setSaving] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [generated, setGenerated] = useState<{ documentId: string; title: string } | null>(null);
-  const [printLayout, setPrintLayout] = useState<"single" | "4" | "6" | "8">("single");
+  const [printLayout, setPrintLayout] = useState<"card" | "single" | "4" | "6" | "8">("card");
   const [selectedStudents, setSelectedStudents] = useState<Set<string>>(new Set());
   const [uploading, setUploading] = useState(false);
   const imageRef = useRef<HTMLInputElement>(null);
 
   const W = layout.orientation === "portrait" ? 53.98 : 85.6;
-  const H = layout.orientation === "portrait" ? 53.98 : 85.6;
+  const H = layout.orientation === "portrait" ? 85.6 : 53.98;
   const selected = layout.elements.find((element) => element.id === selectedId) ?? null;
   const previewStudent = students.find((s) => selectedStudents.has(s.id)) ?? students[0];
 
@@ -553,6 +553,7 @@ export function Designer({
             <div className="flex-1">
               <label className="label-base" htmlFor="print-layout">Print layout</label>
               <Select id="print-layout" value={printLayout} onChange={(event) => setPrintLayout(event.target.value as typeof printLayout)}>
+                <option value="card">Exact card size (CR80 · PVC / Card Printer)</option>
                 <option value="single">1 per page (A4)</option>
                 <option value="4">4 per A4 sheet</option>
                 <option value="6">6 per A4 sheet</option>

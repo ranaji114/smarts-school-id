@@ -241,24 +241,28 @@ export function layoutIdCardFront(
     items.push(box(0, 0, W, H, palette.bg));
     logoAndHeader(12.2);
     items.push(box(0, 12.2, W, 0.8, palette.accent));
-    items.push(...headline(ctx, 4, 15.6, 58));
-    items.push(box(4, 23.2, 10, 0.7, palette.accent));
+    items.push(box(65.8, 13.6, 16.2, 2.6, palette.accent, { radius: 0.6 }));
+    items.push(t(65.8, 14.2, "STUDENT ID", 1.35, palette.headerText, { bold: true, w: 16.2, align: "center", font }));
+    items.push(...headline(ctx, 4, 15.4, 58));
+    items.push(box(4, 23.0, 10, 0.7, palette.accent));
     items.push(...fieldColumns(ctx, fields, { x: 4, y: 25.4, colWidth: 26.5, gap: 4.4, rows: 3, step: 4.9 }));
-    items.push(...photoItem(ctx, 65.8, 15.8, 16.2, 19.6));
+    items.push(...photoItem(ctx, 65.8, 17.0, 16.2, 18.8));
     if (opts.showQr) {
-      items.push({ kind: "qr", x: 69.0, y: 36.6, size: 9.6, value: qrPayload(school, student), color: palette.text });
+      items.push({ kind: "qr", x: 69.0, y: 36.8, size: 9.6, value: qrPayload(school, student), color: palette.text });
     }
     items.push(...footer(ctx, schoolLine(ctx)));
   } else if (variant === "band-left") {
     items.push(box(0, 0, W, H, palette.bg));
     logoAndHeader(12.2);
     items.push(box(0, 12.2, W, 0.8, palette.accent));
-    items.push(...photoItem(ctx, 4, 15.8, 16.2, 19.6));
+    items.push(box(4, 13.6, 16.2, 2.6, palette.accent, { radius: 0.6 }));
+    items.push(t(4, 14.2, "STUDENT ID", 1.35, palette.headerText, { bold: true, w: 16.2, align: "center", font }));
+    items.push(...photoItem(ctx, 4, 17.0, 16.2, 18.8));
     if (opts.showQr) {
-      items.push({ kind: "qr", x: 7.3, y: 36.6, size: 9.6, value: qrPayload(school, student), color: palette.text });
+      items.push({ kind: "qr", x: 7.3, y: 36.8, size: 9.6, value: qrPayload(school, student), color: palette.text });
     }
-    items.push(...headline(ctx, 23.6, 15.6, 58));
-    items.push(box(23.6, 23.2, 10, 0.7, palette.accent));
+    items.push(...headline(ctx, 23.6, 15.4, 58));
+    items.push(box(23.6, 23.0, 10, 0.7, palette.accent));
     items.push(...fieldColumns(ctx, fields, { x: 23.6, y: 25.4, colWidth: 26, gap: 4.6, rows: 3, step: 4.9 }));
     items.push(...footer(ctx, schoolLine(ctx)));
   } else if (variant === "split") {
@@ -354,17 +358,19 @@ export function layoutIdCardFront(
   } else if (variant === "portrait-band") {
     items.push(box(0, 0, W, H, palette.bg));
     items.push(box(0, 0, W, 19.5, palette.header));
+    items.push(box(0, 19.5, W, 0.8, palette.accent));
     items.push(...logoItem(ctx, 3.2, 3.4, 10.8));
-    items.push(t(15.8, 4.6, fitText(schoolName, 34, 2.35, font), 2.35, palette.headerText, { bold: true, font }));
-    items.push(t(15.8, 9, fitText(address, 34, 1.4, font), 1.4, palette.headerText, { font }));
-    items.push(...photoItem(ctx, 14.4, 23.4, 25, 28.4));
-    items.push(...headline(ctx, 3, 54.6, 47.6, true));
-    items.push(box(19.5, 62.6, 14.98, 0.6, palette.accent));
-    items.push(...fieldColumns(ctx, fields, { x: 5, y: 65.2, colWidth: 43.6, gap: 0, rows: 3, step: 4.6, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
+    items.push(t(15.8, 4.4, fitText(schoolName, 34, 2.35, font), 2.35, palette.headerText, { bold: true, font }));
+    items.push(t(15.8, 8.8, fitText(address, 34, 1.4, font), 1.4, palette.headerText, { font }));
+    items.push(t(15.8, 13.8, "STUDENT IDENTITY CARD", 1.35, palette.accent, { bold: true, font }));
+    items.push(...photoItem(ctx, 14.4, 22.8, 25, 28.4));
+    items.push(...headline(ctx, 3, 53.8, 47.6, true));
+    items.push(box(19.5, 61.8, 14.98, 0.6, palette.accent));
+    items.push(...fieldColumns(ctx, fields, { x: 5, y: 64.4, colWidth: 43.6, gap: 0, rows: 3, step: 4.6, cols: 1, labelSize: 1.6, valueSize: 2.2 }));
     if (opts.showQr && fields.length <= 2) {
       items.push({ kind: "qr", x: 37, y: 65, size: 11, value: qrPayload(school, student), color: palette.text });
     }
-    items.push(...footer(ctx, schoolLine(ctx), { y: H - 4.6 }));
+    items.push(...footer(ctx, schoolLine(ctx), { y: H - 5.2 }));
   } else if (variant === "portrait-crest") {
     items.push(box(0, 0, W, H, palette.bg));
     items.push(box(2, 2, W - 4, H - 4, undefined, { stroke: palette.accent, strokeWidth: 0.45, radius: 1.2 }));

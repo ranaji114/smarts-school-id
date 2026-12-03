@@ -257,6 +257,39 @@ export const ID_CARD_TEMPLATES: CardTemplate[] = [
     accent: "#c084fc",
     muted: "#5b5570",
   }),
+  tpl("emerald-vertical", "Emerald Vertical", "Portrait", "portrait-band", {
+    header: "#065f46",
+    accent: "#10b981",
+    muted: "#4b5563",
+    bg: "#f9fefb",
+  }),
+  tpl("navy-gold-vertical", "Navy Gold Vertical", "Portrait", "portrait-crest", {
+    header: "#0b2545",
+    accent: "#d4a72c",
+    muted: "#5b6b80",
+  }, "times", "contact"),
+  tpl("slate-vertical", "Slate Vertical", "Portrait", "portrait-side", {
+    header: "#1e293b",
+    accent: "#38bdf8",
+    muted: "#5b6675",
+  }),
+  tpl("indigo-vertical", "Indigo Vertical", "Portrait", "portrait-band", {
+    header: "#3730a3",
+    accent: "#818cf8",
+    muted: "#5b6178",
+  }),
+  tpl("saffron-vertical", "Saffron Vertical", "Portrait", "portrait-crest", {
+    header: "#9a3412",
+    accent: "#f59e0b",
+    muted: "#6b5b4f",
+    bg: "#fffaf5",
+  }, "times", "contact"),
+  tpl("crimson-vertical", "Crimson Vertical", "Portrait", "portrait-side", {
+    header: "#881337",
+    accent: "#fb7185",
+    muted: "#6b5a60",
+    bg: "#fffbfc",
+  }),
 ];
 
 export function getCardTemplate(id: string): CardTemplate | null {

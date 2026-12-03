@@ -25,7 +25,7 @@ export async function POST(request: Request) {
   const students = await getStudentsByIds(schoolId, studentIds);
   if (students.length === 0) return fail("Selected students could not be found.", 404);
 
-  const layout = (LAYOUTS.includes(str(body.layout, 10) as PrintLayout) ? str(body.layout, 10) : "single") as PrintLayout;
+  const layout = (LAYOUTS.includes(str(body.layout, 10) as PrintLayout) ? str(body.layout, 10) : "card") as PrintLayout;
 
   try {
     const result = await generateCustomDocument({
